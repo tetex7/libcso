@@ -30,6 +30,8 @@
 
 CSO_CPP_COMPAT_START
 
+typedef volatile const cso_flag cso_cflag;
+
 typedef const char* cso_thin_rtti_class_id_t;
 typedef const char* cso_c_char_string_t;
 
@@ -67,16 +69,12 @@ typedef cso_usize cso_offset_t;
 typedef uintptr_t cso_address_t;
 typedef intptr_t cso_saddress_t;
 
-typedef volatile uintptr_t cso_vaddress_t;
-typedef volatile intptr_t  cso_vsaddress_t;
-
 typedef uint8_t  cso_bit8;   // single bits or bitfields
 typedef uint16_t cso_bit16;
 typedef uint32_t cso_bit32;
 typedef uint64_t cso_bit64;
 
 typedef void* cso_objptr_t;
-typedef const void* cso_cobjptr_t;
 
 typedef union CSO_NO_IMPLICIT_PADDING cso_qword_segmented_view_u
 {

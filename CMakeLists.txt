@@ -60,7 +60,7 @@ configure_file(
 
 # Common flags
 set(GCC_FLAGS
-    "${DEBUG_FLAGS} -Wall -Werror -fno-strict-aliasing -Wno-unused-parameter -Wno-unused-variable -Wno-unused-function"
+    "${DEBUG_FLAGS} -Wall -Werror -fno-strict-aliasing -Wno-unused-parameter -Wno-unused-variable -Wno-unused-function -Wno-incompatible-pointer-types"
 
 )
 
@@ -79,7 +79,7 @@ include_directories(
 )
 
 # Collect source files
-file(GLOB C_SOURCES "${SRC_DIR}/*.c" "${SRC_DIR}/**/*.c")
+file(GLOB C_SOURCES "${SRC_DIR}/*.c" "${SRC_DIR}/internal/*.c")
 #file(GLOB CXX_SOURCES "${SRC_DIR}/*.cpp")
 
 if (NOT WIN32 OR NOT CSO_CONFIG_STATIC_ONLY)

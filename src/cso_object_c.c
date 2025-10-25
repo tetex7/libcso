@@ -57,6 +57,8 @@ cso_object_c cso_object_ghost_copy(cso_object_c self)
     cso_object_c new_self = cso_plat_malloc(self->class_size);
     if (!new_self) return NULL;
 
+    cso_ref_type(cso_object_c) s = cso_ref(self);
+
     memcpy(new_self, self, self->class_size);
     cso_get_obj_metadata(new_self).ghost = 1;
     cso_get_obj_metadata(new_self).moveable = 0;
@@ -87,6 +89,12 @@ cso_flag cso_object_isMoveable(cso_object_c self)
 {
     if (!self) return 0;
     return self->class_meta_data.moveable;
+}
+
+cso_raw_thin_rtti_flags cso_object_flag_as_blob(cso_object_c self)
+{
+    if (!self) return 0;
+    return self->class_meta_data.full_flags;
 }
 
 

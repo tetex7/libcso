@@ -25,12 +25,18 @@
 
 CSO_CPP_COMPAT_START
 
-typedef struct cso_thin_rtti_metadata_s
+typedef cso_u32 cso_raw_thin_rtti_flags;
+
+typedef union CSO_NO_IMPLICIT_PADDING cso_thin_rtti_metadata_u
 {
-    cso_flag readOnly;  // Determines if the object is in a constant state
-    cso_flag ghost;     // Determines if the object is a ghost copy (dull view)
-    cso_flag copyable;  // Determines if the object can be copied
-    cso_flag moveable;  // Determines if the object can be moved
+    struct CSO_NO_IMPLICIT_PADDING
+    {
+        cso_flag readOnly;  // Determines if the object is in a constant state
+        cso_flag ghost;     // Determines if the object is a ghost copy (dull view)
+        cso_flag copyable;  // Determines if the object can be copied
+        cso_flag moveable;  // Determines if the object can be moved
+    };
+    cso_raw_thin_rtti_flags full_flags;
 } cso_thin_rtti_metadata_t;
 
 typedef struct cso_object_s
@@ -66,6 +72,9 @@ cso_flag cso_object_isCopyable(cso_object_c self);
 
 CSO_PUB_API_OPEN
 cso_flag cso_object_isMoveable(cso_object_c self);
+
+CSO_PUB_API_OPEN
+cso_raw_thin_rtti_flags cso_object_flag_as_blob(cso_object_c self);
 
 CSO_PUB_API_OPEN
 void cso_object_uninitializer(cso_object_c obj);

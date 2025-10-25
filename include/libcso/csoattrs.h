@@ -47,7 +47,6 @@
 #   endif
 #endif
 
-
 #ifndef CSO_DEPRECATED
 #   define CSO_DEPRECATED __attribute__ ((deprecated))
 #endif
@@ -56,12 +55,6 @@
 #endif
 #ifndef CSO_FORCE_INLINE
 #   define CSO_FORCE_INLINE __attribute__((always_inline)) static __inline
-#endif
-#ifndef CSO_VERY_VOLATILE
-#   define CSO_VERY_VOLATILE __attribute__((optimize("O0")))
-#endif
-#ifndef CSO_VERY_OPTIMIZED
-#   define CSO_VERY_OPTIMIZED __attribute__((optimize("O3")))
 #endif
 #ifndef CSO_NO_IMPLICIT_PADDING
 #   define CSO_NO_IMPLICIT_PADDING __attribute__((packed))
